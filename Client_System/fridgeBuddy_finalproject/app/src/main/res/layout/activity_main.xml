@@ -1,0 +1,115 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF7FA"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <!-- App Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="♡ FridgeBuddy ♡"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#B65382"
+            android:gravity="center"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Smart Little Fridge"
+            android:textSize="14sp"
+            android:textColor="#987789"
+            android:gravity="center"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- Welcome Panel -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/panel_soft"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MY REFRIGERATOR"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#B65382"/>
+
+            <TextView
+                android:id="@+id/foodCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Food Types: 0"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#613E50"
+                android:layout_marginTop="10dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Keep track of what's inside your fridge."
+                android:textSize="12sp"
+                android:textColor="#987789"
+                android:layout_marginTop="8dp"/>
+
+        </LinearLayout>
+
+        <!-- Food List Heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🍓  My Food Collection"
+            android:textColor="#613E50"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- Java adds Food Cards and Detection History here -->
+        <LinearLayout
+            android:id="@+id/foodListContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- Add Food Button -->
+        <Button
+            android:id="@+id/addFoodButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="+  ADD NEW FOOD"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:background="@drawable/button_pink"
+            android:backgroundTint="@null"
+            android:layout_marginTop="22dp"/>
+
+        <!-- Footer -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Made with love ♡ FridgeBuddy"
+            android:textSize="12sp"
+            android:textColor="#B99BAA"
+            android:gravity="center"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+</ScrollView>

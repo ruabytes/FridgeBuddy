@@ -1,0 +1,68 @@
+{
+    "before": [
+        {
+            "name": "orange",
+            "confidence": 0.791
+        },
+        {
+            "name": "orange",
+            "confidence": 0.775
+        },
+        {
+            "name": "orange",
+            "confidence": 0.773
+        },
+        {
+            "name": "orange",
+            "confidence": 0.746
+        },
+        {
+            "name": "orange",
+            "confidence": 0.592
+        }
+    ],
+    "after": [
+        {
+            "name": "orange",
+            "confidence": 0.767
+        },
+        {
+            "name": "orange",
+            "confidence": 0.667
+        },
+        {
+            "name": "orange",
+            "confidence": 0.61
+        }
+    ],
+    "changes": [
+        {
+            "name": "apple",
+            "before": 0,
+            "after": 0,
+            "status": "UNCHANGED",
+            "quantity_changed": 0
+        },
+        {
+            "name": "banana",
+            "before": 0,
+            "after": 0,
+            "status": "UNCHANGED",
+            "quantity_changed": 0
+        },
+        {
+            "name": "carrot",
+            "before": 0,
+            "after": 0,
+            "status": "UNCHANGED",
+            "quantity_changed": 0
+        },
+        {
+            "name": "orange",
+            "before": 5,
+            "after": 3,
+            "status": "REMOVED",
+            "quantity_changed": 2
+        }
+    ]
+}

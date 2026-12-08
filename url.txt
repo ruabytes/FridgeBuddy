@@ -1,0 +1,8 @@
+GitHub Repository:
+https://github.com/ruabytes/FridgeBuddy
+
+Django Cloud Service:
+https://fridgebuddy.onrender.com
+
+Cloud API:
+https://fridgebuddy.onrender.com/api/foods/

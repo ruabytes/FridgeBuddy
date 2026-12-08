@@ -37,3 +37,6 @@ local.properties
 edge/results/
 
 .kotlin/
+
+# Generated Django static files
+staticfiles/

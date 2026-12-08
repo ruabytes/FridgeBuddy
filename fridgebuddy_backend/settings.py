@@ -1,27 +1,58 @@
 
 """
-Django settings for fridgebuddy_backend project.
-FridgeBuddy Final Term Project
+Django settings for FridgeBuddy.
+Supports local development and Render cloud deployment.
 """
 
 import os
 from pathlib import Path
 
+import dj_database_url
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# Set DJANGO_SECRET_KEY in your environment.
+# Keep the real secret key in environment variables.
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
-# Local development only
-DEBUG = True
+RENDER_HOSTNAME = os.environ.get(
+    "RENDER_EXTERNAL_HOSTNAME", ""
+).strip()
 
+IS_RENDER = bool(RENDER_HOSTNAME)
+
+# Local development remains in debug mode.
+# Render always runs with DEBUG=False.
+DEBUG = (
+    not IS_RENDER
+    and os.environ.get("DJANGO_DEBUG", "True").lower()
+    in ("true", "1", "yes")
+)
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "10.0.2.2",
 ]
+
+if RENDER_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_HOSTNAME)
+
+extra_hosts = os.environ.get(
+    "DJANGO_ALLOWED_HOSTS", ""
+)
+
+ALLOWED_HOSTS.extend(
+    host.strip()
+    for host in extra_hosts.split(",")
+    if host.strip()
+)
+
+CSRF_TRUSTED_ORIGINS = []
+
+if RENDER_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append(
+        f"https://{RENDER_HOSTNAME}"
+    )
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -31,16 +62,15 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # Django REST Framework
     "rest_framework",
     "rest_framework.authtoken",
 
-    # FridgeBuddy application
     "foods",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -49,11 +79,14 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+
 ROOT_URLCONF = "fridgebuddy_backend.urls"
 
 TEMPLATES = [
     {
-        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "BACKEND": (
+            "django.template.backends.django.DjangoTemplates"
+        ),
         "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
@@ -67,14 +100,27 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "fridgebuddy_backend.wsgi.application"
+WSGI_APPLICATION = (
+    "fridgebuddy_backend.wsgi.application"
+)
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Use PostgreSQL when DATABASE_URL is provided.
+# Otherwise use local SQLite.
+
+if os.environ.get("DATABASE_URL"):
+    DATABASES = {
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            conn_health_checks=True,
+        )
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -111,19 +157,47 @@ USE_I18N = True
 
 USE_TZ = True
 
+STATIC_URL = "/static/"
 
-STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STORAGES = {
+    "default": {
+        "BACKEND": (
+            "django.core.files.storage.FileSystemStorage"
+        ),
+    },
+    "staticfiles": {
+        "BACKEND": (
+            "whitenoise.storage."
+            "CompressedManifestStaticFilesStorage"
+        ),
+    },
+}
 
 
 MEDIA_URL = "/media/"
 
 MEDIA_ROOT = BASE_DIR / "media"
 
-DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+if IS_RENDER:
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https",
+    )
+
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+
+DEFAULT_AUTO_FIELD = (
+    "django.db.models.BigAutoField"
+)
 
 EMAIL_BACKEND = (
     "django.core.mail.backends.console.EmailBackend"
 )
+
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [

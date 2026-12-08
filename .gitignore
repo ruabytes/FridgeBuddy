@@ -1,0 +1,37 @@
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Django database and uploaded files
+*.sqlite3
+media/
+
+# Secret files
+.env
+.env.*
+*.pem
+*.key
+
+# Android Studio
+.gradle/
+.idea/
+**/build/
+local.properties
+
+# Mac
+.DS_Store
+
+# Temporary files
+*.log
+*.tmp
+
+
+# AI model weights
+*.pt
+
+# Generated detection results
+edge/results/

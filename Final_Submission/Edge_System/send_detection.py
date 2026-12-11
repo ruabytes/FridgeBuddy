@@ -9,7 +9,7 @@ EDGE_DIR = Path(__file__).resolve().parent
 
 RESULT_FILE = EDGE_DIR / "results" / "food_changes.json"
 
-API_URL = "http://127.0.0.1:8000/api/detections/"
+API_URL = "https://ruabytes.pythonanywhere.com/api/detections/"
 
 
 def main():

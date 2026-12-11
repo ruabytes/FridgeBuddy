@@ -29,7 +29,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
 
     private static final String BASE_URL =
-            "http://127.0.0.1:8000/api/";
+            "https://ruabytes.pythonanywhere.com/api/";
 
     private LinearLayout foodListContainer;
     private TextView foodCount;

@@ -198,3 +198,23 @@ Actual secret values must be configured separately.
 ## 13. Source Code
 
 https://github.com/ruabytes/FridgeBuddy
+
+
+## Cloud Deployment Verification (2026-12-11)
+
+Primary cloud: PythonAnywhere
+https://ruabytes.pythonanywhere.com/api/foods/
+
+Backup cloud: Render
+https://fridgebuddy.onrender.com/api/foods/
+
+Verified on PythonAnywhere:
+- Django API authenticated login succeeded.
+- POST /api/foods/ returned HTTP 201 Created.
+- GET /api/foods/ returned HTTP 200 OK.
+- Android displayed PA_Test_0341 with quantity 3.
+
+The API requires authentication. HTTP 401 without login is expected.
+The complete YOLO-to-PythonAnywhere-to-Android detection flow
+has not yet been verified.
+Earlier local-test results remain documented separately.

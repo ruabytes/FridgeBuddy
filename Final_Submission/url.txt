@@ -1,8 +1,19 @@
 GitHub Repository:
 https://github.com/ruabytes/FridgeBuddy
 
-Django Cloud Service:
+Final Submission:
+https://github.com/ruabytes/FridgeBuddy/tree/main/Final_Submission
+
+PythonAnywhere Cloud Service:
+https://ruabytes.pythonanywhere.com
+
+PythonAnywhere API:
+https://ruabytes.pythonanywhere.com/api/foods/
+
+Render Cloud Service:
 https://fridgebuddy.onrender.com
 
-Cloud API:
+Render API:
 https://fridgebuddy.onrender.com/api/foods/
+
+Note: API endpoints require Django authentication.
